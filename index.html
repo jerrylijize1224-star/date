@@ -837,7 +837,7 @@ const activityOptions = [
 ];
 
 const $ = (selector) => document.querySelector(selector);
-const $ = (selector) => [...document.querySelectorAll(selector)];
+const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 function showScreen(nextScreen) {
   state.screen = nextScreen;
@@ -909,7 +909,7 @@ function renderTimeOptions() {
 function selectOption(key, value) {
   state[key] = value;
 
-  $(`[data-choice="${key}"]`).forEach((option) => {
+  $$(`[data-choice="${key}"]`).forEach((option) => {
     option.classList.toggle("option--selected", option.dataset.value === value);
   });
 
@@ -927,7 +927,7 @@ function selectCustomOption(key, input) {
   const value = input.value.trim();
   state[key] = value;
 
-  $(`[data-choice="${key}"]`).forEach((option) => {
+  $$(`[data-choice="${key}"]`).forEach((option) => {
     option.classList.remove("option--selected");
   });
 
@@ -965,15 +965,15 @@ renderTimeOptions();
 renderOptions("foodOptions", foodOptions, "food");
 renderOptions("activityOptions", activityOptions, "activity");
 
-$("[data-start]").forEach((button) => {
+$$("[data-start]").forEach((button) => {
   button.addEventListener("click", () => showScreen("time"));
 });
 
-$("[data-next]").forEach((button) => {
+$$("[data-next]").forEach((button) => {
   button.addEventListener("click", goNext);
 });
 
-$("[data-back]").forEach((button) => {
+$$("[data-back]").forEach((button) => {
   button.addEventListener("click", goBack);
 });
 
@@ -987,7 +987,7 @@ document.addEventListener("click", (event) => {
   selectOption(option.dataset.choice, option.dataset.value);
 });
 
-$(".custom-entry input").forEach((input) => {
+$$(".custom-entry input").forEach((input) => {
   input.addEventListener("input", () => {
     selectCustomOption(input.closest(".custom-entry").dataset.custom, input);
   });
@@ -1022,9 +1022,9 @@ $("#restart").addEventListener("click", () => {
   state.food = "";
   state.activity = "";
 
-  $(".option").forEach((option) => option.classList.remove("option--selected"));
-  $(".custom-entry").forEach((entry) => entry.classList.remove("custom-entry--active"));
-  $(".custom-entry input").forEach((input) => {
+  $$(".option").forEach((option) => option.classList.remove("option--selected"));
+  $$(".custom-entry").forEach((entry) => entry.classList.remove("custom-entry--active"));
+  $$(".custom-entry input").forEach((input) => {
     input.value = "";
   });
   showScreen("intro");
