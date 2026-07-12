@@ -48,6 +48,11 @@ button {
   cursor: pointer;
 }
 
+.submit-frame,
+.submit-form {
+  display: none;
+}
+
 .shell {
   min-height: 100vh;
   display: grid;
@@ -776,7 +781,7 @@ h2 {
             </div>
           </article>
           <div class="actions actions--stacked">
-            <button class="button button--primary" id="approvePlan">批准这个计划</button>
+            <button class="button button--primary" id="approvePlan">批准这个计划并告诉你</button>
             <button class="button" id="changePlan">我想改一下</button>
             <button class="button button--soft" id="thinkPlan">我再想想</button>
           </div>
@@ -790,6 +795,23 @@ h2 {
         </section>
       </section>
     </main>
+
+    <iframe class="submit-frame" name="dateSubmitFrame" title="date submit status"></iframe>
+    <form
+      class="submit-form"
+      id="dateSubmitForm"
+      action="https://formsubmit.co/jerrylijize1224@gmail.com"
+      method="POST"
+      target="dateSubmitFrame"
+    >
+      <input type="hidden" name="_subject" value="有人批准了你的约会计划" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="时间" id="submitTime" />
+      <input type="hidden" name="吃什么" id="submitFood" />
+      <input type="hidden" name="吃完之后" id="submitActivity" />
+      <input type="hidden" name="我负责" value="订位置、查路线、准时出现、带好心情。" />
+    </form>
 
     <script>
 const screens = ["intro", "time", "food", "activity", "summary", "result"];
@@ -941,6 +963,13 @@ function updateSummary() {
   $("#summaryActivity").textContent = state.activity;
 }
 
+function submitDatePlan() {
+  $("#submitTime").value = state.time;
+  $("#submitFood").value = state.food;
+  $("#submitActivity").value = state.activity;
+  $("#dateSubmitForm").submit();
+}
+
 function currentIndex() {
   return screens.indexOf(state.screen);
 }
@@ -1000,8 +1029,9 @@ $$(".custom-entry input").forEach((input) => {
 });
 
 $("#approvePlan").addEventListener("click", () => {
+  submitDatePlan();
   $("#resultTitle").textContent = "好，那我现在开始期待了。";
-  $("#resultCopy").textContent = "我会把这个计划认真安排好。";
+  $("#resultCopy").textContent = "我会把这个计划认真安排好，也会把选择发给你。";
   $(".result-mark").textContent = "✓";
   $(".result-mark").style.background = "var(--mint)";
   showScreen("result");
