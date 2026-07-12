@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date Invitation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="app" aria-live="polite">
+        <div class="progress" aria-hidden="true">
+          <span class="progress__bar"></span>
+        </div>
+
+        <section class="screen screen--active intro" data-screen="intro">
+          <div class="browser-strip" aria-hidden="true">
+            <span>Dating with me~</span>
+          </div>
+          <div class="intro-card">
+            <div class="flower flower--top" aria-hidden="true"></div>
+            <div class="flower flower--left" aria-hidden="true"></div>
+            <div class="flower flower--right" aria-hidden="true"></div>
+            <div class="intro-stamp" aria-hidden="true">DATE</div>
+            <p class="eyebrow">little question</p>
+            <h1>Would you like to have a date with me?</h1>
+            <p class="intro__copy">系统检测到：你已经打开这个网页了。</p>
+            <div class="actions intro-actions">
+              <button class="button button--primary" data-start>愿意</button>
+              <button class="button bubble-button" data-start>点这里也可以</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="time">
+          <div class="screen__head">
+            <p class="eyebrow">time</p>
+            <h2>什么时间？</h2>
+          </div>
+          <div class="time-grid" id="timeOptions"></div>
+          <div class="footer-actions">
+            <button class="text-button" data-back>返回</button>
+            <button class="button button--primary" data-next disabled>下一步</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="food">
+          <div class="screen__head">
+            <p class="eyebrow">food</p>
+            <h2>吃什么？</h2>
+          </div>
+          <div class="choice-grid" id="foodOptions"></div>
+          <label class="custom-entry" data-custom="food">
+            <span>其他</span>
+            <input id="customFood" type="text" autocomplete="off" placeholder="想吃..." />
+          </label>
+          <div class="footer-actions">
+            <button class="text-button" data-back>返回</button>
+            <button class="button button--primary" data-next disabled>下一步</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="activity">
+          <div class="screen__head">
+            <p class="eyebrow">next</p>
+            <h2>想做什么？</h2>
+          </div>
+          <div class="choice-grid" id="activityOptions"></div>
+          <label class="custom-entry" data-custom="activity">
+            <span>其他</span>
+            <input id="customActivity" type="text" autocomplete="off" placeholder="想去..." />
+          </label>
+          <div class="footer-actions">
+            <button class="text-button" data-back>返回</button>
+            <button class="button button--primary" data-next disabled>完成</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="summary">
+          <div class="screen__head">
+            <p class="eyebrow">date ticket</p>
+            <h2>那就这么说定啦？</h2>
+          </div>
+          <article class="plan-card">
+            <div>
+              <span>时间</span>
+              <strong id="summaryTime">待选择</strong>
+            </div>
+            <div>
+              <span>吃什么</span>
+              <strong id="summaryFood">待选择</strong>
+            </div>
+            <div>
+              <span>吃完之后</span>
+              <strong id="summaryActivity">待选择</strong>
+            </div>
+            <div class="plan-card__promise">
+              <span>我负责</span>
+              <strong>订位置、查路线、准时出现、带好心情。</strong>
+            </div>
+          </article>
+          <div class="actions actions--stacked">
+            <button class="button button--primary" id="approvePlan">批准这个计划</button>
+            <button class="button" id="changePlan">我想改一下</button>
+            <button class="button button--soft" id="thinkPlan">我再想想</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="result">
+          <div class="result-mark" aria-hidden="true">✓</div>
+          <h2 id="resultTitle">好，那我现在开始期待了。</h2>
+          <p id="resultCopy">我会把这个计划认真安排好。</p>
+          <button class="button button--primary" id="restart">重新选择</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
