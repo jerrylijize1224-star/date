@@ -4,7 +4,683 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Date Invitation</title>
-    <link rel="stylesheet" href="styles.css" />
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #2d2929;
+  --muted: #766f6c;
+  --paper: #fffaf4;
+  --ticket: #fffdf8;
+  --line: #2d2929;
+  --soft-line: #eadfd8;
+  --gold: #ffe6a6;
+  --cream: #fff1be;
+  --green: #dff2e8;
+  --mint: #9ad8c8;
+  --sky: #93bdf6;
+  --rose: #e96f8c;
+  --hot-pink: #f35b9b;
+  --shadow: 0 24px 70px rgba(74, 50, 39, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial,
+    sans-serif;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(255, 230, 166, 0.38), transparent 28%),
+    radial-gradient(circle at 94% 10%, rgba(223, 242, 232, 0.72), transparent 24%),
+    linear-gradient(135deg, #fff8f0, #fffdf9 44%, #f7fff9);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.app {
+  width: min(100%, 880px);
+  min-height: 640px;
+  position: relative;
+  overflow: hidden;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(233, 111, 140, 0.11) 0 18px, transparent 18px),
+    linear-gradient(90deg, transparent 0 50%, rgba(255, 230, 166, 0.18) 50%),
+    var(--ticket);
+  box-shadow: var(--shadow);
+}
+
+.app::before,
+.app::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fffaf4;
+  border: 2px dashed var(--line);
+  transform: translateY(-50%);
+  z-index: 3;
+}
+
+.app::before {
+  left: -24px;
+}
+
+.app::after {
+  right: -24px;
+}
+
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: rgba(234, 223, 216, 0.8);
+  z-index: 4;
+}
+
+.progress__bar {
+  display: block;
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose), var(--gold), #99d7c2);
+  transition: width 260ms ease;
+}
+
+.screen {
+  min-height: 640px;
+  display: none;
+  position: relative;
+  z-index: 2;
+  padding: 72px clamp(26px, 6vw, 72px) 54px;
+}
+
+.screen--active {
+  display: flex;
+  opacity: 1;
+  flex-direction: column;
+  animation: rise 260ms ease both;
+}
+
+.intro {
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 74px clamp(18px, 5vw, 54px) 48px;
+}
+
+.browser-strip {
+  position: absolute;
+  top: 28px;
+  left: clamp(18px, 5vw, 54px);
+  right: clamp(18px, 5vw, 54px);
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border: 2px solid rgba(45, 41, 41, 0.28);
+  border-radius: 999px;
+  color: rgba(45, 41, 41, 0.62);
+  background: rgba(255, 255, 255, 0.58);
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.intro-card {
+  width: min(100%, 650px);
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: clamp(28px, 5vw, 54px);
+  border: 4px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.6), transparent 28%),
+    linear-gradient(135deg, #ffe3c6, #fff1bb 58%, #ffefc7);
+  box-shadow: 12px 12px 0 rgba(45, 41, 41, 0.13);
+}
+
+.intro-card::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px solid rgba(45, 41, 41, 0.16);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.intro-stamp {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin-bottom: 18px;
+  border: 4px solid var(--line);
+  border-radius: 20px;
+  color: var(--hot-pink);
+  background: #fff8df;
+  box-shadow: 9px 9px 0 var(--hot-pink);
+  transform: rotate(3deg);
+  font-size: 1rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+}
+
+.intro-card h1 {
+  max-width: 560px;
+  font-size: clamp(2.65rem, 7vw, 4.7rem);
+  text-align: center;
+}
+
+.intro-card .eyebrow,
+.intro-card .intro__copy {
+  text-align: center;
+}
+
+.intro-card .eyebrow {
+  color: rgba(45, 41, 41, 0.72);
+}
+
+.intro-card .intro__copy {
+  margin: 16px 0 24px;
+}
+
+.intro-actions {
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.intro-actions .button--primary {
+  min-width: 150px;
+  border-width: 3px;
+  background: var(--hot-pink);
+  box-shadow: 0 8px 0 var(--line);
+}
+
+.bubble-button {
+  position: relative;
+  border-width: 3px;
+  background: #fff7db;
+  box-shadow: 0 8px 0 rgba(45, 41, 41, 0.78);
+  transform: rotate(-4deg);
+}
+
+.bubble-button:hover {
+  transform: rotate(-4deg) translateY(-2px);
+}
+
+.flower {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background:
+    radial-gradient(circle at 50% 50%, #ffd653 0 12%, transparent 13%),
+    radial-gradient(circle at 50% 17%, var(--hot-pink) 0 16%, transparent 17%),
+    radial-gradient(circle at 83% 50%, var(--hot-pink) 0 16%, transparent 17%),
+    radial-gradient(circle at 50% 83%, var(--hot-pink) 0 16%, transparent 17%),
+    radial-gradient(circle at 17% 50%, var(--hot-pink) 0 16%, transparent 17%);
+  filter: drop-shadow(2px 3px 0 rgba(45, 41, 41, 0.18));
+}
+
+.flower--top {
+  top: -18px;
+  left: 52%;
+}
+
+.flower--left {
+  left: 42px;
+  top: 45%;
+  transform: rotate(-18deg);
+}
+
+.flower--right {
+  right: 62px;
+  bottom: 118px;
+  transform: rotate(16deg);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+h1 {
+  max-width: 590px;
+  font-size: clamp(3rem, 8vw, 5.4rem);
+}
+
+h2 {
+  font-size: clamp(2.55rem, 7vw, 4.8rem);
+  margin-bottom: 2px;
+}
+
+.intro__copy {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.screen__head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions--stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.button,
+.text-button,
+.option {
+  border: 0;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: #fff;
+  font-weight: 900;
+}
+
+.button:hover:not(:disabled),
+.option:hover,
+.custom-entry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(74, 50, 39, 0.11);
+}
+
+.button:focus-visible,
+.text-button:focus-visible,
+.option:focus-visible,
+.custom-entry input:focus-visible {
+  outline: 3px solid rgba(233, 111, 140, 0.34);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.button--primary {
+  border-color: var(--ink);
+  color: #fff;
+  background: var(--ink);
+}
+
+.button--soft {
+  background: var(--gold);
+}
+
+.text-button {
+  min-height: 48px;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  font-weight: 900;
+}
+
+.time-grid,
+.choice-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.time-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choice-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.option {
+  min-height: 58px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+  text-align: left;
+}
+
+.option strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 1.02rem;
+  font-weight: 900;
+}
+
+.option--selected,
+.custom-entry--active {
+  background: var(--gold);
+  box-shadow: inset 0 0 0 2px rgba(45, 41, 41, 0.9);
+}
+
+.calendar-day {
+  min-height: 188px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1.5px dashed rgba(45, 41, 41, 0.5);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 230, 166, 0.72) 0 42px, rgba(255, 255, 255, 0.76) 42px),
+    var(--ticket);
+}
+
+.calendar-day__head {
+  min-height: 34px;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+}
+
+.calendar-day__head span {
+  color: rgba(45, 41, 41, 0.52);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.calendar-day__head strong {
+  font-size: 1.08rem;
+  font-weight: 1000;
+}
+
+.calendar-day__slots {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.calendar-slot {
+  min-height: 42px;
+  padding: 0 10px;
+  text-align: center;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.calendar-slot strong {
+  font-size: 0.9rem;
+}
+
+.custom-entry {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 230, 166, 0.7);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.custom-entry span {
+  font-weight: 900;
+}
+
+.custom-entry input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-weight: 900;
+}
+
+.custom-entry input::placeholder {
+  color: rgba(45, 41, 41, 0.58);
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 34px;
+}
+
+.plan-card {
+  display: grid;
+  gap: 0;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.plan-card div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 18px;
+  border-bottom: 1.5px dashed var(--line);
+}
+
+.plan-card div:last-child {
+  border-bottom: 0;
+}
+
+.plan-card span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.plan-card strong {
+  line-height: 1.55;
+  font-size: 1.06rem;
+}
+
+.plan-card__promise strong {
+  color: #bd4961;
+}
+
+.result-mark {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--gold);
+  font-size: 2.3rem;
+  font-weight: 900;
+}
+
+[data-screen="result"] {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+[data-screen="result"] p {
+  max-width: 430px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0;
+  }
+
+  .app {
+    width: 100%;
+    min-height: 100vh;
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  .app::before,
+  .app::after {
+    display: none;
+  }
+
+  .screen {
+    min-height: 100vh;
+    padding: 56px 20px 32px;
+  }
+
+  .intro {
+    padding: 72px 18px 36px;
+  }
+
+  .browser-strip {
+    left: 18px;
+    right: 18px;
+    height: 32px;
+    font-size: 0.82rem;
+  }
+
+  .intro-card {
+    min-height: 470px;
+    padding: 30px 20px;
+    border-radius: 22px;
+    box-shadow: 8px 8px 0 rgba(45, 41, 41, 0.13);
+  }
+
+  .intro-card h1 {
+    font-size: clamp(2.25rem, 12vw, 3.5rem);
+  }
+
+  .intro-stamp {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+  }
+
+  .flower--left {
+    left: 18px;
+  }
+
+  .flower--right {
+    right: 20px;
+    bottom: 150px;
+  }
+
+  h1 {
+    font-size: clamp(2.7rem, 14vw, 4.45rem);
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 11vw, 3.6rem);
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-day {
+    min-height: 154px;
+    padding: 8px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+  }
+
+  .plan-card div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+    </style>
   </head>
   <body>
     <main class="shell">
@@ -115,6 +791,245 @@
       </section>
     </main>
 
-    <script src="script.js"></script>
+    <script>
+const screens = ["intro", "time", "food", "activity", "summary", "result"];
+const state = {
+  screen: "intro",
+  time: "",
+  food: "",
+  activity: "",
+};
+
+const progressByScreen = {
+  intro: "12%",
+  time: "32%",
+  food: "54%",
+  activity: "76%",
+  summary: "92%",
+  result: "100%",
+};
+
+const timeDays = [
+  { label: "周一", tag: "MON" },
+  { label: "周二", tag: "TUE" },
+  { label: "周三", tag: "WED" },
+  { label: "周四", tag: "THU" },
+  { label: "周五", tag: "FRI" },
+  { label: "周六", tag: "SAT" },
+  { label: "周日", tag: "SUN" },
+];
+
+const foodOptions = [
+  { value: "火锅" },
+  { value: "日料" },
+  { value: "烧烤" },
+  { value: "西餐" },
+  { value: "甜品和咖啡" },
+];
+
+const activityOptions = [
+  { value: "看电影" },
+  { value: "散步" },
+  { value: "逛展" },
+  { value: "游戏厅" },
+  { value: "喝点东西" },
+  { value: "什么都不安排，就聊天" },
+];
+
+const $ = (selector) => document.querySelector(selector);
+const $ = (selector) => [...document.querySelectorAll(selector)];
+
+function showScreen(nextScreen) {
+  state.screen = nextScreen;
+
+  screens.forEach((screen) => {
+    const element = document.querySelector(`[data-screen="${screen}"]`);
+    element.classList.toggle("screen--active", screen === nextScreen);
+  });
+
+  $(".progress__bar").style.width = progressByScreen[nextScreen];
+
+  if (nextScreen === "summary") {
+    updateSummary();
+  }
+
+  updateNextButtons();
+}
+
+function updateNextButtons() {
+  const activeScreen = document.querySelector(".screen--active");
+  const nextButton = activeScreen?.querySelector("[data-next]");
+
+  if (!nextButton) {
+    return;
+  }
+
+  nextButton.disabled = !state[state.screen];
+}
+
+function renderOptions(containerId, options, key) {
+  const container = document.getElementById(containerId);
+
+  container.innerHTML = options
+    .map(
+      (option) => `
+        <button class="option" type="button" data-choice="${key}" data-value="${option.value}">
+          <strong>${option.value}</strong>
+        </button>
+      `,
+    )
+    .join("");
+}
+
+function renderTimeOptions() {
+  const container = document.getElementById("timeOptions");
+
+  container.innerHTML = timeDays
+    .map(
+      (day) => `
+        <article class="calendar-day">
+          <div class="calendar-day__head">
+            <span>${day.tag}</span>
+            <strong>${day.label}</strong>
+          </div>
+          <div class="calendar-day__slots">
+            <button class="calendar-slot option" type="button" data-choice="time" data-value="${day.label}中午">
+              <strong>中午</strong>
+            </button>
+            <button class="calendar-slot option" type="button" data-choice="time" data-value="${day.label}晚上">
+              <strong>晚上</strong>
+            </button>
+          </div>
+        </article>
+      `,
+    )
+    .join("");
+}
+
+function selectOption(key, value) {
+  state[key] = value;
+
+  $(`[data-choice="${key}"]`).forEach((option) => {
+    option.classList.toggle("option--selected", option.dataset.value === value);
+  });
+
+  const customInput = document.querySelector(`[data-custom="${key}"] input`);
+  customInput?.closest(".custom-entry")?.classList.remove("custom-entry--active");
+
+  if (customInput) {
+    customInput.value = "";
+  }
+
+  updateNextButtons();
+}
+
+function selectCustomOption(key, input) {
+  const value = input.value.trim();
+  state[key] = value;
+
+  $(`[data-choice="${key}"]`).forEach((option) => {
+    option.classList.remove("option--selected");
+  });
+
+  input.closest(".custom-entry").classList.toggle("custom-entry--active", Boolean(value));
+  updateNextButtons();
+}
+
+function updateSummary() {
+  $("#summaryTime").textContent = state.time;
+  $("#summaryFood").textContent = state.food;
+  $("#summaryActivity").textContent = state.activity;
+}
+
+function currentIndex() {
+  return screens.indexOf(state.screen);
+}
+
+function goNext() {
+  const next = screens[currentIndex() + 1];
+
+  if (next) {
+    showScreen(next);
+  }
+}
+
+function goBack() {
+  const previous = screens[currentIndex() - 1];
+
+  if (previous) {
+    showScreen(previous);
+  }
+}
+
+renderTimeOptions();
+renderOptions("foodOptions", foodOptions, "food");
+renderOptions("activityOptions", activityOptions, "activity");
+
+$("[data-start]").forEach((button) => {
+  button.addEventListener("click", () => showScreen("time"));
+});
+
+$("[data-next]").forEach((button) => {
+  button.addEventListener("click", goNext);
+});
+
+$("[data-back]").forEach((button) => {
+  button.addEventListener("click", goBack);
+});
+
+document.addEventListener("click", (event) => {
+  const option = event.target.closest("[data-choice]");
+
+  if (!option) {
+    return;
+  }
+
+  selectOption(option.dataset.choice, option.dataset.value);
+});
+
+$(".custom-entry input").forEach((input) => {
+  input.addEventListener("input", () => {
+    selectCustomOption(input.closest(".custom-entry").dataset.custom, input);
+  });
+
+  input.addEventListener("focus", () => {
+    if (input.value.trim()) {
+      selectCustomOption(input.closest(".custom-entry").dataset.custom, input);
+    }
+  });
+});
+
+$("#approvePlan").addEventListener("click", () => {
+  $("#resultTitle").textContent = "好，那我现在开始期待了。";
+  $("#resultCopy").textContent = "我会把这个计划认真安排好。";
+  $(".result-mark").textContent = "✓";
+  $(".result-mark").style.background = "var(--mint)";
+  showScreen("result");
+});
+
+$("#thinkPlan").addEventListener("click", () => {
+  $("#resultTitle").textContent = "没关系，这个邀请会乖乖等你。";
+  $("#resultCopy").textContent = "等你想好了，我们再慢慢选。";
+  $(".result-mark").textContent = "…";
+  $(".result-mark").style.background = "var(--sky)";
+  showScreen("result");
+});
+
+$("#changePlan").addEventListener("click", () => showScreen("time"));
+
+$("#restart").addEventListener("click", () => {
+  state.time = "";
+  state.food = "";
+  state.activity = "";
+
+  $(".option").forEach((option) => option.classList.remove("option--selected"));
+  $(".custom-entry").forEach((entry) => entry.classList.remove("custom-entry--active"));
+  $(".custom-entry input").forEach((input) => {
+    input.value = "";
+  });
+  showScreen("intro");
+});
+
+    </script>
   </body>
 </html>
